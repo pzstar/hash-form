@@ -944,6 +944,8 @@ class HashFormHelper {
                     </div>
                 <?php } ?>
 
+                <?php do_action('hashform_list_header_extra', $args); ?>
+
                 <?php
                 // Documentation link, in the same place on every screen.
                 if (!empty($args['docs'])) {

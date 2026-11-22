@@ -182,6 +182,7 @@ $hf_cell = function ($value, $column) {
 ?>
 
 <div class="hf-content hf-upgrade-screen">
+    <?php do_action('hashform_upgrade_top'); ?>
     <div class="hf-upgrade-hero">
         <div class="hf-upgrade-hero-text">
             <h2><?php esc_html_e('Everything in Hash Form, and then the things you grow into', 'hash-form'); ?></h2>
