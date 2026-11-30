@@ -185,6 +185,7 @@ class HashFormBuilder {
         HashFormHelper::render_list_header(array(
             'title' => esc_html__('Forms', 'hash-form'),
             'stats' => self::list_stats(),
+            'docs' => HashFormSettings::DOCS_URL,
             'action' => array(
                 'label' => esc_html__('Add New', 'hash-form'),
                 'url' => '#',
@@ -465,6 +466,10 @@ class HashFormBuilder {
                 </div>
 
                 <div class="hf-header-actions">
+                    <a class="hf-preview-button hf-docs-button" href="<?php echo esc_url(HashFormSettings::DOCS_URL); ?>" target="_blank" rel="noopener">
+                        <span class="mdi mdi-text-box-multiple-outline"></span><?php esc_html_e('Documentation', 'hash-form'); ?>
+                    </a>
+
                     <a class="hf-preview-button" href="<?php echo esc_url(admin_url('admin-ajax.php?action=hashform_preview&form=' . absint($form->id))); ?>" target="_blank">
                         <span class="mdi mdi-eye-outline"></span><?php esc_html_e('Preview', 'hash-form'); ?>
                     </a>

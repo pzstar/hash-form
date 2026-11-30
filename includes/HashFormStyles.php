@@ -1424,6 +1424,7 @@ class HashFormStyles {
         HashFormHelper::render_list_header(array(
             'title' => esc_html__('Style Templates', 'hash-form'),
             'stats' => $stats,
+            'docs' => HashFormSettings::DOCS_URL,
             'action' => array(
                 'label' => esc_html__('Add New', 'hash-form'),
                 'url' => admin_url('post-new.php?post_type=hashform-styles'),

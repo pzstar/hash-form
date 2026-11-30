@@ -7,6 +7,7 @@ class HashFormSettings {
 
     public function __construct() {
         add_action('admin_menu', array($this, 'menu'), 45);
+        add_action('admin_print_footer_scripts', array($this, 'docs_menu_new_tab'));
         add_action('in_admin_header', array($this, 'list_header'));
 
         add_action('wp_ajax_hashform_test_email_template', array($this, 'send_test_email'), 10, 0);
@@ -19,6 +20,18 @@ class HashFormSettings {
             add_submenu_page('hashform', 'Hash Form | ' . esc_html__('Settings', 'hash-form'), esc_html__('Settings', 'hash-form'), 'hashform_manage_settings', 'hashform-settings', array($this, 'route'));
         }
         add_submenu_page('hashform', esc_html__('Documentation', 'hash-form'), esc_html__('Documentation', 'hash-form'), 'hashform_view_forms', esc_url_raw(self::DOCS_URL));
+    }
+
+    // Documentation items in the Hash Form menu open in a new tab.
+    public function docs_menu_new_tab() {
+        ?>
+        <script>
+            document.querySelectorAll('#toplevel_page_hashform a[href^="https://hashthemes.com/documentation/"]').forEach(function (link) {
+                link.target = '_blank';
+                link.rel = 'noopener';
+            });
+        </script>
+        <?php
     }
 
     /**
