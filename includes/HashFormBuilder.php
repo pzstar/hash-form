@@ -185,7 +185,7 @@ class HashFormBuilder {
         HashFormHelper::render_list_header(array(
             'title' => esc_html__('Forms', 'hash-form'),
             'stats' => self::list_stats(),
-            'docs' => HashFormSettings::DOCS_URL,
+            'docs' => HashFormSettings::DOCS_URL . '#SettingUpHashFormPlugin',
             'action' => array(
                 'label' => esc_html__('Add New', 'hash-form'),
                 'url' => '#',
@@ -447,6 +447,9 @@ class HashFormBuilder {
         <?php
         $status = isset($form->status) ? $form->status : 'published';
         $is_published = ('published' === $status);
+        $docs_sections = array('edit' => 'Build---Form-Builder', 'settings' => 'EmailSettings', 'style' => 'StyleBuilder');
+        $docs_action = HashFormHelper::get_var('hashform_action', 'sanitize_title');
+        $docs_url = HashFormSettings::DOCS_URL . (isset($docs_sections[$docs_action]) ? '#' . $docs_sections[$docs_action] : '');
         ?>
         <div id="hf-header" class="<?php echo esc_attr($class); ?>">
             <div class="hf-header-top">
@@ -466,7 +469,7 @@ class HashFormBuilder {
                 </div>
 
                 <div class="hf-header-actions">
-                    <a class="hf-preview-button hf-docs-button" href="<?php echo esc_url(HashFormSettings::DOCS_URL); ?>" target="_blank" rel="noopener">
+                    <a class="hf-preview-button hf-docs-button" href="<?php echo esc_url($docs_url); ?>" target="_blank" rel="noopener">
                         <span class="mdi mdi-text-box-multiple-outline"></span><?php esc_html_e('Documentation', 'hash-form'); ?>
                     </a>
 

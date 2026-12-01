@@ -241,7 +241,7 @@ class HashFormStyleBuilder {
             'title' => $post->ID
                     ? esc_html__('Style template name', 'hash-form')
                     : esc_html__('Add New Style Template', 'hash-form'),
-            'docs' => HashFormSettings::DOCS_URL,
+            'docs' => HashFormSettings::DOCS_URL . '#StyleBuilder',
             // The name field sits in the bar, outside the builder's form.
             'title_field' => array(
                 'name' => 'post_title',

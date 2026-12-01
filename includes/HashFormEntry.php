@@ -249,7 +249,7 @@ class HashFormEntry {
 
         HashFormHelper::render_list_header(array(
             'title' => esc_html__('Entries', 'hash-form'),
-            'docs' => 'https://hashthemes.com/documentation/hash-form-drag-and-drop-form-builder-documentation/',
+            'docs' => HashFormSettings::DOCS_URL . '#Entries',
         ));
     }
 

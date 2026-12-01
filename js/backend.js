@@ -190,6 +190,11 @@ var hashFormAdmin = hashFormAdmin || {};
 
             $link.closest('li').addClass('hf-active').siblings('li').removeClass('hf-active');
             $(id).removeClass('hf-hidden').siblings().addClass('hf-hidden');
+
+            // The header's Documentation button follows the open tab.
+            if ($link.attr('data-docs')) {
+                $('.hf-docs-button').attr('href', $link.attr('data-docs'));
+            }
             return false;
         },
 

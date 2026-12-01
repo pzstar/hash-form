@@ -4,6 +4,7 @@ defined('ABSPATH') || die();
 class HashFormSettings {
 
     const DOCS_URL = 'https://hashthemes.com/documentation/hash-form-drag-and-drop-form-builder-documentation/';
+    const DOCS_SECTIONS = array('captcha-settings' => 'reCaptchaSettings', 'email-settings' => 'EmailSettings12', 'general-settings' => 'GeneralSettings');
 
     public function __construct() {
         add_action('admin_menu', array($this, 'menu'), 45);
@@ -44,8 +45,12 @@ class HashFormSettings {
 
         HashFormHelper::render_list_header(array(
             'title' => esc_html__('Settings', 'hash-form'),
-            'docs' => self::DOCS_URL,
+            'docs' => self::docs_url(HashFormHelper::get_var('t', 'sanitize_title') ?: 'captcha-settings'),
         ));
+    }
+
+    private static function docs_url($tab) {
+        return self::DOCS_URL . (isset(self::DOCS_SECTIONS[$tab]) ? '#' . self::DOCS_SECTIONS[$tab] : '');
     }
 
     private static function is_settings_page() {
@@ -199,6 +204,11 @@ class HashFormSettings {
                     url.searchParams.set('t', tab);
                     window.history.replaceState(null, '', url.toString());
                     form.setAttribute('action', '?page=hashform-settings&t=' + encodeURIComponent(tab));
+                    var docs = document.querySelector('.hf-list-docs a');
+                    if (docs) {
+                        var sections = <?php echo wp_json_encode(self::DOCS_SECTIONS); ?>;
+                        docs.href = <?php echo wp_json_encode(self::DOCS_URL); ?> + (sections[tab] ? '#' + sections[tab] : '');
+                    }
                 });
             });
         })();

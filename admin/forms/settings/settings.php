@@ -50,6 +50,10 @@ $settings = $form->settings ? $form->settings : HashFormHelper::get_form_setting
             'desc' => esc_html__('Move this form between sites, or keep a copy of it as a file.', 'hash-form'),
         ),
     );
+    $docs_sections = array('email-settings' => 'EmailSettings', 'auto-responder' => 'AutoResponder', 'form-confirmation' => 'Confirmation', 'conditional-logic' => 'ConditionalLogic', 'restrictions' => 'Restrictions', 'import-export' => 'Import/Export');
+    foreach ($docs_sections as $key => $anchor) {
+        $sections[$key]['docs'] = HashFormSettings::DOCS_URL . '#' . $anchor;
+    }
     $sections = apply_filters('hashform_settings_sections', $sections);
     $current = 'email-settings';
     ?>
@@ -59,7 +63,7 @@ $settings = $form->settings ? $form->settings : HashFormHelper::get_form_setting
             <ul class="hf-settings-tab">
                 <?php foreach ($sections as $key => $section) { ?>
                     <li class="<?php echo ($current === $key ? 'hf-active' : ''); ?>">
-                        <a href="#hf-<?php echo esc_attr($key); ?>">
+                        <a href="#hf-<?php echo esc_attr($key); ?>"<?php if (!empty($section['docs'])) { ?> data-docs="<?php echo esc_url($section['docs']); ?>"<?php } ?>>
                             <i class="<?php echo esc_attr($section['icon']) ?>"></i>
                             <?php echo esc_html($section['name']); ?>
                         </a>
