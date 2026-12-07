@@ -3,7 +3,7 @@ Contributors: hashthemes
 Tags: form builder, contact form, drag and drop, survey, form
 Requires at least: 6.3
 Tested up to: 7.1
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -287,6 +287,10 @@ Yes. Add a form with the Elementor widget, the Gutenberg block or a shortcode.
 14. Style template builder: typography, colours and spacing with a live preview
 
 == Changelog ==
+= 1.5.2 - 7 Dec, 2026 =
+* A Documentation button in the header bar of the Forms, Style Templates and Settings screens, the form builder and the style builder. It opens the matching section of the documentation and follows the tab that is open - New
+* The Documentation menu item opens in a new tab - Changed
+
 = 1.5.1 - 22 Nov, 2026 =
 * Black Friday and Christmas & New Year sale on Hash Form Pro: while a sale is on, a deal tag in the header bar of the Hash Form screens, a deal card on the Upgrade to Pro screen, a Sale badge on the Upgrade to Pro menu item and a link on the Plugins screen. Nothing shows once Hash Form Pro is installed - New
 
